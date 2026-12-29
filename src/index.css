@@ -3,9 +3,6 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
   body {
     margin: 0;
     min-height: 100vh;
@@ -16,50 +13,41 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
-
-  .font-script {
+  .script {
     font-family: 'Alex Brush', cursive;
-    line-height: 1.05;
+    line-height: 1.1;
+    font-size: clamp(3.4rem, 15vw, 5rem);
   }
-
   .caps {
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
   }
 }
 
 @layer components {
   .paper {
-    background: #fff;
-    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18), 0 8px 16px rgba(15, 23, 42, 0.1);
-    border-radius: 12px;
     position: relative;
     overflow: hidden;
+    background: #fff;
+    box-shadow: 0 20px 40px #2c3e5055;
   }
 
   .btn {
     border: 1px solid #7d2632;
     color: #7d2632;
     background: #fff;
-    padding: 0.55rem 1.2rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
+    padding: 0.5rem 1.1rem;
+    display: inline-block;
     cursor: pointer;
-    transition: background 0.25s ease, color 0.25s ease, transform 0.15s ease;
-    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
     font-family: inherit;
-    font-size: 0.95rem;
+    font-size: inherit;
+    line-height: 1.5;
   }
   .btn:hover,
   .btn:focus-visible {
     background: #7d2632;
     color: #fff;
-    transform: translateY(-1px);
-  }
-  .btn:active {
-    transform: translateY(0);
   }
 }
 
@@ -71,7 +59,6 @@
     height: 8.5rem;
     pointer-events: none;
     animation: breathe 5s ease-in-out infinite alternate;
-    z-index: 1;
   }
   .flowers.top {
     top: 0;
@@ -80,7 +67,6 @@
   .flowers.bottom {
     bottom: 0;
     transform: scaleY(-1);
-    transform-origin: bottom;
   }
 
   .petal {
@@ -95,7 +81,7 @@
     z-index: 40;
   }
 
-  .cover-backdrop {
+  #cover {
     position: fixed;
     inset: 0;
     z-index: 50;
@@ -103,86 +89,70 @@
     align-items: center;
     justify-content: center;
     background: #aebfcd;
-    transition: opacity 1s ease 0.4s, visibility 0s linear 1.4s;
+    transition: opacity 1s 0.4s, visibility 0s 1.4s;
   }
-  .opened .cover-backdrop {
+  .opened #cover {
     opacity: 0;
     visibility: hidden;
   }
 
-  .env-card {
+  .env {
     width: min(90vw, 380px);
     aspect-ratio: 3 / 4;
-    transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 2rem;
+    padding: 1.5rem;
     box-sizing: border-box;
+    transition: transform 1.2s;
   }
-  .opened .env-card {
-    transform: translateY(62vh) rotate(8deg) scale(0.95);
+  .opened .env {
+    transform: translateY(60vh) rotate(8deg);
   }
 
-  .content-card {
-    max-width: 420px;
-    margin: 0 auto;
-    padding: 2.5rem 1.5rem 7rem;
-    min-height: 100vh;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+  .cover-name {
+    font-family: 'Alex Brush', cursive;
+    line-height: 1.1;
+    font-size: clamp(1.8rem, 7vw, 2.8rem);
+    white-space: nowrap;
+    color: #7d2632;
+    margin: 0;
+  }
+  .cover-amp {
+    font-family: 'Alex Brush', cursive;
+    line-height: 1.1;
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    white-space: nowrap;
+    color: #7d2632;
+    margin: 0.15rem 0;
+  }
+
+  .content-name {
+    font-family: 'Alex Brush', cursive;
+    line-height: 1.1;
+    font-size: clamp(2.8rem, 11vw, 4.2rem);
+    white-space: nowrap;
+    color: #7d2632;
+    margin: 0;
   }
 
   .reveal {
     opacity: 0;
     transform: translateY(40px);
-    transition: opacity 0.9s ease, transform 0.9s ease;
+    transition: opacity 1s, transform 1s;
   }
   .reveal.seen {
     opacity: 1;
     transform: none;
   }
 
-  .mute-btn {
-    position: fixed;
-    bottom: 1.25rem;
-    right: 1.25rem;
-    z-index: 60;
-  }
-
-  .cover-names {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.15rem;
-    line-height: 1;
-  }
-  .cover-name {
-    font-family: "Alex Brush", cursive;
-    font-size: clamp(1.5rem, 9vw, 3.5rem);
-    white-space: nowrap;
-    color: #7d2632;
-    margin: 0;
-  }
-  .cover-amp {
-    font-family: "Alex Brush", cursive;
-    font-size: clamp(1.1rem, 6vw, 2rem);
-    white-space: nowrap;
-    color: #7d2632;
-    margin: 0;
-    opacity: 0.9;
-  }
-
   .countdown {
     display: flex;
     justify-content: space-between;
     width: 100%;
-    max-width: 240px;
+    max-width: 260px;
     margin: 0 auto;
   }
   .countdown-item {
@@ -194,26 +164,33 @@
   }
   .countdown-number {
     display: block;
-    font-size: clamp(1.5rem, 7vw, 2.25rem);
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
     font-weight: 700;
     color: #7d2632;
-    line-height: 1;
+    line-height: 1.1;
   }
   .countdown-label {
     display: block;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     color: #6b7280;
-    margin-top: 0.3rem;
+    margin-top: 0.25rem;
   }
   .countdown-togo {
     text-align: center;
-    margin-top: 0.85rem;
+    margin-top: 0.75rem;
     font-size: 0.85rem;
-    color: #6b7280;
     text-transform: uppercase;
     letter-spacing: 0.08em;
+    color: #6b7280;
+  }
+
+  .mute-btn {
+    position: fixed;
+    bottom: 0.75rem;
+    right: 0.75rem;
+    z-index: 60;
   }
 
   @keyframes breathe {
@@ -237,21 +214,8 @@
     .petal {
       display: none;
     }
-    .opened .env-card {
+    .opened .env {
       transform: none;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .content-card {
-      padding: 1.5rem 1rem 3rem;
-    }
-    .flowers {
-      height: 6rem;
-    }
-    .env-card {
-      width: min(92vw, 340px);
-      padding: 1.5rem;
     }
   }
 }
