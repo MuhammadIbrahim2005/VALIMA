@@ -60,7 +60,7 @@ function useReveal(opened) {
     )
     refs.current.forEach((el, i) => {
       if (el) {
-        el.style.transitionDelay = `${0.8 + i * 0.2}s`
+        el.style.transitionDelay = `${i * 0.08}s`
         obs.observe(el)
       }
     })

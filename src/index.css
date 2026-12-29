@@ -142,8 +142,8 @@
 
   .reveal {
     opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 1s, transform 1s;
+    transform: translateY(30px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
   }
   .reveal.seen {
     opacity: 1;
