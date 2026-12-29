@@ -184,7 +184,6 @@ export default function App() {
       <main className="max-w-md mx-auto px-4 py-8">
         <article className="paper" style={{ padding: '9rem 1.25rem' }}>
           <Flowers side="top" />
-          <Flowers side="bottom" />
 
           <p className="reveal caps" ref={setRef(0)}>{PARENTS}</p>
           <p className="reveal caps mt-4 text-sm" ref={setRef(1)}>joyfully invite you to the Walima of their son</p>
