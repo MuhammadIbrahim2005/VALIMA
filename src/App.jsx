@@ -42,8 +42,9 @@ const art = (side) => {
     <svg
       className={`flowers ${side}`}
       viewBox="0 0 400 136"
-      preserveAspectRatio="xMidYMin slice"
+      preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
+      style={{ width: '100%', height: 'auto', display: 'block' }}
       dangerouslySetInnerHTML={{ __html: leaves + roses }}
     />
   )
@@ -52,7 +53,7 @@ const art = (side) => {
 export default function App() {
   const [opened, setOpened] = useState(false)
   const [playing, setPlaying] = useState(false)
-  const [countdown, setCountdown] = useState('')
+  const [countdown, setCountdown] = useState({ d: 0, h: 0, m: 0 });
 
   const audioCtxRef = useRef(null)
   const timerRef = useRef(null)
@@ -101,7 +102,7 @@ export default function App() {
       const d = (s / 86400) | 0
       const h = ((s / 3600) % 24) | 0
       const m = ((s / 60) % 60) | 0
-      setCountdown(`${d} days · ${h} hours · ${m} minutes to go`)
+      setCountdown({ d, h, m });
     }
     update()
     const id = setInterval(update, 30000)
@@ -162,10 +163,12 @@ export default function App() {
       {!opened && (
         <div className="cover-backdrop" id="cover">
           <div className="env-card paper rounded-2xl p-8">
-            <p className="caps text-sm text-[#7d2632] mb-3">Walima invitation</p>
-            <h1 className="font-script text-5xl md:text-7xl mb-4 leading-tight text-[#7d2632]">
-              {COUPLE.groom}<br />&amp; {COUPLE.bride}
-            </h1>
+            <h1 className="caps text-sm text-[#7d2632] mb-3">Walima invitation</h1>
+            <div className="cover-names mb-6">
+              <span className="cover-name">{COUPLE.groom}</span>
+              <span className="cover-amp">&amp;</span>
+              <span className="cover-name">{COUPLE.bride}</span>
+            </div>
             <button className="btn mt-6" onClick={handleOpen}>
               Open invitation
             </button>
@@ -291,16 +294,30 @@ export default function App() {
             </a>
           </motion.div>
 
-          <motion.p
+          <div
             id="count"
-            className="reveal text-2xl md:text-3xl font-semibold text-[#7d2632] mb-12"
+            className="reveal mb-12"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 2.42, duration: 1 }}
             ref={(el) => (el && (revealElsRef.current.push(el), undefined))}
           >
-            {countdown}
-          </motion.p>
+            <div className="countdown">
+              <div className="countdown-item">
+                <span className="countdown-number">{countdown.d}</span>
+                <span className="countdown-label">Days</span>
+              </div>
+              <div className="countdown-item">
+                <span className="countdown-number">{countdown.h}</span>
+                <span className="countdown-label">Hours</span>
+              </div>
+              <div className="countdown-item">
+                <span className="countdown-number">{countdown.m}</span>
+                <span className="countdown-label">Minutes</span>
+              </div>
+            </div>
+            <p className="countdown-togo">to go</p>
+          </div>
         </article>
       </main>
 
