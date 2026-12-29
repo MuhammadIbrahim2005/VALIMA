@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 30% 20%, #cdd9e2, #9fb2c2);
+    color: #22272e;
+    font-family: 'EB Garamond', serif;
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  .font-script {
+    font-family: 'Alex Brush', cursive;
+    line-height: 1.1;
+  }
+
+  .caps {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+}
+
+@layer utilities {
+  .paper {
+    background: #fff;
+    box-shadow: 0 20px 40px rgba(44, 62, 80, 0.33);
+  }
+
+  .btn {
+    border: 1px solid #7d2632;
+    color: #7d2632;
+    background: #fff;
+    padding: 0.5rem 1.1rem;
+    display: inline-block;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn:hover,
+  .btn:focus-visible {
+    background: #7d2632;
+    color: #fff;
+  }
+
+  .flowers {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 8.5rem;
+    pointer-events: none;
+    animation: breathe 5s ease-in-out infinite alternate;
+  }
+  .flowers.top {
+    top: 0;
+    transform-origin: top;
+  }
+  .flowers.bottom {
+    bottom: 0;
+    transform: scaleY(-1);
+  }
+
+  .petal {
+    position: fixed;
+    top: -20px;
+    width: 12px;
+    height: 15px;
+    border-radius: 80% 0;
+    background: #9d3b47;
+    opacity: 0.75;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  @keyframes breathe {
+    to {
+      transform: scale(1.04);
+    }
+  }
+  @keyframes fall {
+    to {
+      transform: translate(70px, 110vh) rotate(480deg);
+    }
+  }
+}

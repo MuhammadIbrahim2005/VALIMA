@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walima of Ahmed & Bushra | 23 January 2027</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=EB+Garamond&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;min-height:100vh;background:radial-gradient(circle at 30% 20%,#cdd9e2,#9fb2c2);color:#22272e;font-family:'EB Garamond',serif;text-align:center;overflow-x:hidden}
+  .script{font-family:'Alex Brush',cursive;line-height:1.1;font-size:clamp(3.4rem,15vw,5rem)}
+  .caps{text-transform:uppercase;letter-spacing:.1em}
+  .paper{position:relative;overflow:hidden;background:#fff;box-shadow:0 20px 40px #2c3e5055}
+  .flowers{position:absolute;left:0;width:100%;height:8.5rem;pointer-events:none;animation:breathe 5s ease-in-out infinite alternate}
+  .top{top:0;transform-origin:top}.bottom{bottom:0;transform:scaleY(-1)}
+  @keyframes breathe{to{scale:1.04}}
+  .btn{border:1px solid #7d2632;color:#7d2632;background:#fff;padding:.5rem 1.1rem;display:inline-block}
+  .btn:hover,.btn:focus-visible{background:#7d2632;color:#fff}
+  #cover{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:#aebfcd;transition:opacity 1s .4s,visibility 0s 1.4s}
+  .opened #cover{opacity:0;visibility:hidden}
+  .env{width:min(90vw,380px);aspect-ratio:3/4;transition:transform 1.2s}
+  .opened .env{transform:translateY(60vh) rotate(8deg)}
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s}
+  .seen{opacity:1;transform:none}
+  .petal{position:fixed;top:-20px;width:12px;height:15px;border-radius:80% 0;background:#9d3b47;opacity:.75;pointer-events:none;z-index:10;animation:fall linear forwards}
+  @keyframes fall{to{transform:translate(70px,110vh) rotate(480deg)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal{display:none}}
+</style>
+</head>
+<body>
+<div id="cover">
+  <div class="env paper flex flex-col items-center justify-center">
+    <p class="caps">Walima invitation</p>
+    <p class="script my-3">Ahmed<br>&amp; Bushra</p>
+    <button id="open" class="btn">Open invitation</button>
+  </div>
+</div>
+
+<main class="max-w-md mx-auto px-4 py-8">
+  <article class="paper px-5 py-36">
+    <p class="reveal caps">Mr. &amp; Mrs. Asif Mehmood</p>
+    <p class="reveal caps mt-4 text-sm">joyfully invite you to the Walima of their son</p>
+    <h1 class="reveal script mt-4">Ahmed Asif Ali</h1>
+    <p class="reveal text-2xl">&amp;</p>
+    <h2 class="reveal script">Bushra Afzaal</h2>
+    <div class="reveal flex items-center justify-center gap-4 mt-8 text-xl caps">
+      <span>Jan.</span><span class="border-x border-black px-4 text-5xl">23</span><span>2027</span>
+    </div>
+    <p class="reveal caps mt-4">Saturday at 7 o'clock in the evening</p>
+    <p class="reveal text-3xl mt-4">Dehleez Marquee</p>
+    <div class="reveal flex flex-wrap justify-center gap-3 mt-6">
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Dehleez+Marquee">View map</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walima+of+Ahmed+and+Bushra&dates=20270123T140000Z/20270123T170000Z&location=Dehleez+Marquee">Add to calendar</a>
+    </div>
+    <p id="count" class="reveal text-2xl mt-8"></p>
+  </article>
+</main>
+<button id="mute" class="btn fixed bottom-3 right-3 z-10">Pause music</button>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* Burgundy roses and leaves drawn with SVG */
+const leaf = (x, y, r, c, s = 1) => `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 0Q14 18 0 44Q-14 18 0 0Z" fill="${c}" opacity=".85"/>`;
+const rose = (x, y, r, c) => `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map(a => `<circle transform="rotate(${a})" cy="${-r * .55}" r="${r * .62}" fill="${c}" opacity=".85"/>`).join('')}<circle r="${r * .62}" fill="#7d2632"/><path d="M${-r * .4} 0A${r * .4} ${r * .4} 0 1 1 ${r * .2} ${r * .3}M${-r * .2} ${r * .1}A${r * .22} ${r * .22} 0 1 1 ${r * .15} ${r * .05}" fill="none" stroke="#f3c9cc" stroke-width="2"/></g>`;
+const art = side => `<svg class="flowers ${side}" viewBox="0 0 400 136" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+${[[20,20,10,'#8c2f39'],[30,55,40,'#b0525c'],[10,70,-10,'#8c2f39'],[75,35,-35,'#b9c9d6'],[135,20,-70,'#d9a3a8'],[210,10,-55,'#b9c9d6'],[265,20,60,'#8c2f39'],[345,40,25,'#b9c9d6'],[385,30,-10,'#d9a3a8'],[375,75,15,'#b9c9d6']].map(a => leaf(...a, 1.2)).join('')}
+${rose(45,22,28,'#c97880')}${rose(105,14,30,'#9d3b47')}${rose(165,8,22,'#eadde3')}${rose(245,6,20,'#c97880')}${rose(300,18,32,'#9d3b47')}${rose(362,10,24,'#eadde3')}</svg>`;
+document.querySelectorAll('.paper').forEach(p => p.insertAdjacentHTML('beforeend', art('top') + art('bottom')));
+
+/* Pachelbel's Canon in D (public domain), played with Web Audio */
+let ctx, timer, step = 0, playing = false;
+const bass = [50,45,47,42,43,38,43,45];
+const chords = [[62,66,69],[61,64,69],[62,66,71],[61,66,69],[59,62,67],[57,62,66],[59,62,67],[61,64,69]];
+const violin = [78,76,74,73,71,69,71,73, 74,73,71,69,67,66,67,64];
+function note(m, at, len, vol) {
+  const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at;
+  o.type = 'triangle';
+  o.frequency.value = 440 * 2 ** ((m - 69) / 12);
+  g.gain.setValueAtTime(.001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + .08);
+  g.gain.exponentialRampToValueAtTime(.001, t + len);
+  o.connect(g).connect(ctx.destination);
+  o.start(t); o.stop(t + len);
+}
+function beat() {
+  note(bass[step % 8], 0, 1.8, .12);
+  chords[step % 8].forEach((m, k) => note(m, k * .4, 1.2, .07));
+  note(violin[step++ % 16], 0, 1.7, .12);
+}
+function music(on) {
+  playing = on;
+  $('mute').textContent = on ? 'Pause music' : 'Play music';
+  clearInterval(timer);
+  if (!on) return;
+  ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+  ctx.resume();
+  beat();
+  timer = setInterval(beat, 1600);
+}
+
+$('open').onclick = () => {
+  document.body.classList.add('opened');
+  scrollTo(0, 0);
+  try { music(true); } catch (e) {}
+  const watcher = new IntersectionObserver(list => list.forEach(x => x.isIntersecting && x.target.classList.add('seen')));
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${.8 + i * .2}s`;
+    watcher.observe(el);
+  });
+  setInterval(() => {
+    if (document.hidden) return;
+    const p = document.createElement('i');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = 6 + Math.random() * 5 + 's';
+    p.onanimationend = () => p.remove();
+    document.body.append(p);
+  }, 700);
+};
+$('mute').onclick = () => music(!playing);
+
+function countdown() {
+  const s = Math.max(0, (new Date('2027-01-23T19:00:00+05:00') - Date.now()) / 1000);
+  $('count').textContent = `${s / 86400 | 0} days · ${s / 3600 % 24 | 0} hours · ${s / 60 % 60 | 0} minutes to go`;
+}
+countdown();
+setInterval(countdown, 30000);
+</script>
+</body>
+</html>
