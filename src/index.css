@@ -3,6 +3,9 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     margin: 0;
     min-height: 100vh;
@@ -11,40 +14,56 @@
     font-family: 'EB Garamond', serif;
     text-align: center;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
 
   .font-script {
     font-family: 'Alex Brush', cursive;
-    line-height: 1.1;
+    line-height: 1.05;
   }
 
   .caps {
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
   }
 }
 
-@layer utilities {
+@layer components {
   .paper {
     background: #fff;
-    box-shadow: 0 20px 40px rgba(44, 62, 80, 0.33);
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18), 0 8px 16px rgba(15, 23, 42, 0.1);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
   }
 
   .btn {
     border: 1px solid #7d2632;
     color: #7d2632;
     background: #fff;
-    padding: 0.5rem 1.1rem;
-    display: inline-block;
+    padding: 0.55rem 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
     cursor: pointer;
-    transition: background 0.2s, color 0.2s;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.15s ease;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
   }
   .btn:hover,
   .btn:focus-visible {
     background: #7d2632;
     color: #fff;
+    transform: translateY(-1px);
   }
+  .btn:active {
+    transform: translateY(0);
+  }
+}
 
+@layer utilities {
   .flowers {
     position: absolute;
     left: 0;
@@ -52,6 +71,7 @@
     height: 8.5rem;
     pointer-events: none;
     animation: breathe 5s ease-in-out infinite alternate;
+    z-index: 1;
   }
   .flowers.top {
     top: 0;
@@ -60,6 +80,7 @@
   .flowers.bottom {
     bottom: 0;
     transform: scaleY(-1);
+    transform-origin: bottom;
   }
 
   .petal {
@@ -71,7 +92,67 @@
     background: #9d3b47;
     opacity: 0.75;
     pointer-events: none;
-    z-index: 10;
+    z-index: 40;
+  }
+
+  .cover-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #aebfcd;
+    transition: opacity 1s ease 0.4s, visibility 0s linear 1.4s;
+  }
+  .opened .cover-backdrop {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .env-card {
+    width: min(90vw, 380px);
+    aspect-ratio: 3 / 4;
+    transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    box-sizing: border-box;
+  }
+  .opened .env-card {
+    transform: translateY(62vh) rotate(8deg) scale(0.95);
+  }
+
+  .content-card {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.seen {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mute-btn {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    z-index: 60;
   }
 
   @keyframes breathe {
@@ -82,6 +163,34 @@
   @keyframes fall {
     to {
       transform: translate(70px, 110vh) rotate(480deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    .petal,
+    .flowers {
+      animation: none !important;
+      transition: none !important;
+    }
+    .petal {
+      display: none;
+    }
+    .opened .env-card {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .content-card {
+      padding: 1.5rem 1rem 3rem;
+    }
+    .flowers {
+      height: 6rem;
+    }
+    .env-card {
+      width: min(92vw, 340px);
+      padding: 1.5rem;
     }
   }
 }

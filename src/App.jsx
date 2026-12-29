@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 
 const COUPLE = { groom: 'Ahmed Asif Ali', bride: 'Bushra Afzaal' }
 const PARENTS = 'Mr. & Mrs. Asif Mehmood'
@@ -127,7 +127,7 @@ export default function App() {
     )
 
     revealElsRef.current.forEach((el, i) => {
-      el.style.transitionDelay = `${0.8 + i * 0.2}s`
+      el.style.transitionDelay = `${0.8 + i * 0.18}s`
       observerRef.current.observe(el)
     })
 
@@ -148,9 +148,7 @@ export default function App() {
     }
   }, [opened, toggleMusic])
 
-  const handleOpen = () => {
-    setOpened(true)
-  }
+  const handleOpen = () => setOpened(true)
 
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(VENUE)}`
   const calUrl =
@@ -162,142 +160,153 @@ export default function App() {
   return (
     <>
       {!opened && (
-        <div id="cover" className="fixed inset-0 z-20 flex items-center justify-center bg-[#aebfcd] transition-opacity duration-1000 delay-400">
-          <div
-            className="env paper flex flex-col items-center justify-center w-[min(90vw,380px)] aspect-[3/4] transition-transform duration-1200"
-          >
-            <p className="caps text-sm">Walima invitation</p>
-            <p className="font-script text-5xl md:text-7xl my-3">{COUPLE.groom}<br />&amp; {COUPLE.bride}</p>
-            <button className="btn mt-4" onClick={handleOpen}>
+        <div className="cover-backdrop" id="cover">
+          <div className="env-card paper rounded-2xl p-8">
+            <p className="caps text-sm text-[#7d2632] mb-3">Walima invitation</p>
+            <h1 className="font-script text-5xl md:text-7xl mb-4 leading-tight text-[#7d2632]">
+              {COUPLE.groom}<br />&amp; {COUPLE.bride}
+            </h1>
+            <button className="btn mt-6" onClick={handleOpen}>
               Open invitation
             </button>
           </div>
         </div>
       )}
 
-      <AnimatePresence mode="wait">
-        {opened && (
-          <motion.main
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-md mx-auto px-4 py-8 min-h-screen"
-          >
-            <article className="paper px-5 py-36 relative">
-              <div className="absolute inset-x-0 top-0 h-[8.5rem] pointer-events-none animate-[breathe_5s_ease-in-out_infinite_alternate] transform-origin-top">
-                {art('top')}
-              </div>
-              <div className="absolute inset-x-0 bottom-0 h-[8.5rem] pointer-events-none animate-[breathe_5s_ease-in-out_infinite_alternate] -scale-y-1">
-                {art('bottom')}
-              </div>
+      <main
+        className="max-w-md mx-auto px-4 py-12 min-h-[100vh] flex flex-col items-center justify-start"
+      >
+        <article className="paper content-card rounded-3xl p-8 md:p-12 w-full">
+          <div className="flowers top">
+            {art('top')}
+          </div>
+          <div className="flowers bottom">
+            {art('bottom')}
+          </div>
 
-              <motion.div
-                className="reveal caps"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8, duration: 1 }}
-              >
-                {PARENTS}
-              </motion.div>
-              <motion.div
-                className="reveal caps mt-4 text-sm"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1, duration: 1 }}
-              >
-                joyfully invite you to the Walima of their son
-              </motion.div>
-              <motion.h1
-                className="reveal font-script text-5xl md:text-6xl mt-4"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.2, duration: 1 }}
-              >
-                {COUPLE.groom}
-              </motion.h1>
-              <motion.p
-                className="reveal text-2xl"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.4, duration: 1 }}
-              >
-                &amp;
-              </motion.p>
-              <motion.h2
-                className="reveal font-script text-5xl md:text-6xl"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.6, duration: 1 }}
-              >
-                {COUPLE.bride}
-              </motion.h2>
-              <motion.div
-                className="reveal flex items-center justify-center gap-4 mt-8 text-xl caps"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.8, duration: 1 }}
-              >
-                <span>Jan.</span>
-                <span className="border-x border-black px-4 text-5xl">23</span>
-                <span>2027</span>
-              </motion.div>
-              <motion.p
-                className="reveal caps mt-4"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 2, duration: 1 }}
-              >
-                Saturday at 7 o&rsquo;clock in the evening
-              </motion.p>
-              <motion.p
-                className="reveal text-3xl mt-4"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 2.2, duration: 1 }}
-              >
-                {VENUE}
-              </motion.p>
-              <motion.div
-                className="reveal flex flex-wrap justify-center gap-3 mt-6"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 2.4, duration: 1 }}
-              >
-                <a
-                  className="btn"
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View map
-                </a>
-                <a
-                  className="btn"
-                  href={calUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Add to calendar
-                </a>
-              </motion.div>
-              <motion.p
-                id="count"
-                className="reveal text-2xl mt-8"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 2.6, duration: 1 }}
-              >
-                {countdown}
-              </motion.p>
-            </article>
-          </motion.main>
-        )}
-      </AnimatePresence>
+          <motion.div
+            className="reveal caps text-sm text-[#7d2632] mb-6"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.8, duration: 1 }}
+            ref={(el) => (el && (revealElsRef.current.push(el), undefined))}
+          >
+            {PARENTS}
+          </motion.div>
+
+          <motion.p
+            className="reveal caps text-sm mb-6 text-gray-600"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.98, duration: 1 }}
+            ref={(el) => (el && (revealElsRef.current.push(el), undefined))}
+          >
+            joyfully invite you to the Walima of their son
+          </motion.p>
+
+          <motion.h1
+            className="reveal font-script text-6xl md:text-7xl mb-2 leading-none text-[#7d2632]"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.16, duration: 1 }}
+            ref={(el) => (el && (revealElsRef.current.push(el), undefined))}
+          >
+            {COUPLE.groom}
+          </motion.h1>
+
+          <motion.p
+            className="reveal text-3xl md:text-4xl mb-6 text-[#7d2632] font-medium"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.34, duration: 1 }}
+            ref={(el) => (el && (revealElsRef.current.push(el), undefined))}
+          >
+            &amp;
+          </motion.p>
+
+          <motion.h2
+            className="reveal font-script text-6xl md:text-7xl mb-8 leading-none text-[#7d2632]"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.52, duration: 1 }}
+            ref={(el) => (el && (revealElsRef.current.push(el), undefined))}
+          >
+            {COUPLE.bride}
+          </motion.h2>
+
+          <motion.div
+            className="reveal flex items-center justify-center gap-4 text-xl md:text-2xl caps mb-10 border-b border-gray-200 pb-6 w-full"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.7, duration: 1 }}
+            ref={(el) => (el && (revealElsRef.current.push(el), undefined))}
+          >
+            <span className="text-gray-500">Jan.</span>
+            <span className="border-x border-black px-4 py-1 text-3xl md:text-4xl font-bold">23</span>
+            <span className="text-gray-500">2027</span>
+          </motion.div>
+
+          <motion.p
+            className="reveal caps text-base mb-8 text-gray-600"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.88, duration: 1 }}
+            ref={(el) => (el && (revealElsRef.current.push(el), undefined))}
+          >
+            Saturday at 7 o&rsquo;clock in the evening
+          </motion.p>
+
+          <motion.p
+            className="reveal text-3xl md:text-4xl font-medium mb-10 text-gray-800"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 2.06, duration: 1 }}
+            ref={(el) => (el && (revealElsRef.current.push(el), undefined))}
+          >
+            {VENUE}
+          </motion.p>
+
+          <motion.div
+            className="reveal flex flex-wrap justify-center gap-4 w-full mb-12"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 2.24, duration: 1 }}
+            ref={(el) => (el && (revealElsRef.current.push(el), undefined))}
+          >
+            <a
+              className="btn"
+              href={mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View map
+            </a>
+            <a
+              className="btn"
+              href={calUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Add to calendar
+            </a>
+          </motion.div>
+
+          <motion.p
+            id="count"
+            className="reveal text-2xl md:text-3xl font-semibold text-[#7d2632] mb-12"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 2.42, duration: 1 }}
+            ref={(el) => (el && (revealElsRef.current.push(el), undefined))}
+          >
+            {countdown}
+          </motion.p>
+        </article>
+      </main>
 
       <button
         id="mute"
-        className="btn fixed bottom-3 right-3 z-10"
+        className="mute-btn btn"
         onClick={() => toggleMusic(!playing)}
       >
         {playing ? 'Pause music' : 'Play music'}
