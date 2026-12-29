@@ -114,28 +114,30 @@
 
   .cover-name {
     font-family: 'Alex Brush', cursive;
-    line-height: 1.1;
-    font-size: clamp(1.8rem, 7vw, 2.8rem);
+    line-height: 1.15;
+    font-size: clamp(1.5rem, 6vw, 2.4rem);
     white-space: nowrap;
     color: #7d2632;
     margin: 0;
+    max-width: 100%;
   }
   .cover-amp {
     font-family: 'Alex Brush', cursive;
-    line-height: 1.1;
-    font-size: clamp(1.4rem, 5vw, 2rem);
+    line-height: 1.15;
+    font-size: clamp(1.2rem, 4vw, 1.7rem);
     white-space: nowrap;
     color: #7d2632;
-    margin: 0.15rem 0;
+    margin: 0.1rem 0;
   }
 
   .content-name {
     font-family: 'Alex Brush', cursive;
-    line-height: 1.1;
-    font-size: clamp(2.8rem, 11vw, 4.2rem);
+    line-height: 1.15;
+    font-size: clamp(2.2rem, 8vw, 3.2rem);
     white-space: nowrap;
     color: #7d2632;
     margin: 0;
+    max-width: 100%;
   }
 
   .reveal {
